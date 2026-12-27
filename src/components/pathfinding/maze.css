@@ -1,0 +1,102 @@
+.maze-grid {
+  background: var(--color-border);
+  touch-action: pinch-zoom;
+  user-select: none;
+}
+
+.maze-row {
+  display: grid;
+}
+
+.maze-cell {
+  --cell-fill: var(--color-bg);
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1;
+  place-items: center;
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--cell-fill);
+  color: var(--color-text);
+  font: 600 clamp(7px, 1.2vw, 11px) / 1 var(--font-mono);
+  cursor: crosshair;
+}
+
+.maze-cell[data-terrain='0'], .maze-legend-wall { --cell-fill: var(--color-bar); }
+.maze-cell[data-terrain='3'] { --cell-fill: #2b223b; }
+.maze-cell[data-terrain='5'] { --cell-fill: #462b21; }
+.maze-cell[data-phase='frontier'], .maze-legend-frontier { --cell-fill: #233b56; }
+.maze-cell[data-phase='frontier-goal'] { --cell-fill: #4a3159; }
+.maze-cell[data-phase='visited'], .maze-legend-visited { --cell-fill: #375c84; }
+.maze-cell[data-phase='visited-goal'], .maze-legend-goal-wave { --cell-fill: #744973; }
+.maze-cell[data-phase='path'], .maze-legend-path {
+  --cell-fill: var(--color-sorted);
+  color: var(--color-bg);
+}
+
+.maze-cell[data-current='true'], .maze-legend-current {
+  box-shadow: inset 0 0 0 2px var(--color-compare);
+}
+
+.maze-cell[data-marker] { cursor: grab; }
+.maze-marker, .maze-legend-start, .maze-legend-goal {
+  display: flex;
+  width: 76%;
+  height: 76%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 25%;
+  background: var(--cell-fill);
+  color: white;
+}
+.maze-cell[data-marker='start'] .maze-marker, .maze-legend-start { --cell-fill: #6d45c6; }
+.maze-cell[data-marker='goal'] .maze-marker, .maze-legend-goal { --cell-fill: #a8345c; }
+
+.maze-cell[data-terrain='3'], .maze-legend-weight3 {
+  --weight-fill: #362052;
+  --weight-ink: #f5edff;
+}
+
+.maze-cell[data-terrain='5'], .maze-legend-weight5 {
+  --weight-fill: #663517;
+  --weight-ink: #fff5df;
+}
+
+.maze-weight {
+  display: grid;
+  width: 70%;
+  height: 70%;
+  place-items: center;
+  border-radius: 2px;
+  background: var(--weight-fill);
+  color: var(--weight-ink);
+}
+
+.maze-marker:has(.maze-weight) {
+  width: 94%;
+  font-size: 0.85em;
+}
+
+.maze-marker .maze-weight {
+  width: auto;
+  height: 80%;
+}
+
+.maze-cell:hover { filter: brightness(1.3); }
+.maze-cell:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: -2px;
+}
+
+.maze-legend {
+  display: inline-grid;
+  width: 0.8rem;
+  height: 0.8rem;
+  place-items: center;
+  border-radius: 2px;
+  background: var(--weight-fill, var(--cell-fill, var(--color-bg)));
+  color: var(--weight-ink, var(--color-text));
+  font: 600 0.58rem / 1 var(--font-mono);
+}
+
+.maze-legend-path { color: var(--color-bg); }

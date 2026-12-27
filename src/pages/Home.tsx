@@ -9,9 +9,9 @@ const categories = [
   },
   {
     name: 'Pathfinding',
-    blurb: 'BFS, DFS, Dijkstra, A* on an interactive grid.',
-    to: '#',
-    ready: false,
+    blurb: 'Build a maze and compare six searches on an interactive grid.',
+    to: '/pathfinding',
+    ready: true,
   },
   {
     name: 'Trees & Graphs',

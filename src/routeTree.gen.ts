@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as PathfindingIndexRouteImport } from './routes/pathfinding/index'
 import { Route as SortingIndexRouteImport } from './routes/sorting/index'
 import { Route as SortingBubbleSortRouteImport } from './routes/sorting/bubble-sort'
 import { Route as SortingHeapSortRouteImport } from './routes/sorting/heap-sort'
@@ -27,6 +28,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PathfindingIndexRoute = PathfindingIndexRouteImport.update({
+  id: '/pathfinding/',
+  path: '/pathfinding/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SortingIndexRoute = SortingIndexRouteImport.update({
@@ -74,6 +80,7 @@ export interface FileRoutesByFullPath {
   '/sorting/merge-sort': typeof SortingMergeSortRoute
   '/sorting/quick-sort': typeof SortingQuickSortRoute
   '/sorting/selection-sort': typeof SortingSelectionSortRoute
+  '/pathfinding/': typeof PathfindingIndexRoute
   '/sorting/': typeof SortingIndexRoute
 }
 export interface FileRoutesByTo {
@@ -85,6 +92,7 @@ export interface FileRoutesByTo {
   '/sorting/merge-sort': typeof SortingMergeSortRoute
   '/sorting/quick-sort': typeof SortingQuickSortRoute
   '/sorting/selection-sort': typeof SortingSelectionSortRoute
+  '/pathfinding': typeof PathfindingIndexRoute
   '/sorting': typeof SortingIndexRoute
 }
 export interface FileRoutesById {
@@ -97,6 +105,7 @@ export interface FileRoutesById {
   '/sorting/merge-sort': typeof SortingMergeSortRoute
   '/sorting/quick-sort': typeof SortingQuickSortRoute
   '/sorting/selection-sort': typeof SortingSelectionSortRoute
+  '/pathfinding/': typeof PathfindingIndexRoute
   '/sorting/': typeof SortingIndexRoute
 }
 export interface FileRouteTypes {
@@ -110,6 +119,7 @@ export interface FileRouteTypes {
     | '/sorting/merge-sort'
     | '/sorting/quick-sort'
     | '/sorting/selection-sort'
+    | '/pathfinding/'
     | '/sorting/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -121,6 +131,7 @@ export interface FileRouteTypes {
     | '/sorting/merge-sort'
     | '/sorting/quick-sort'
     | '/sorting/selection-sort'
+    | '/pathfinding'
     | '/sorting'
   id:
     | '__root__'
@@ -132,6 +143,7 @@ export interface FileRouteTypes {
     | '/sorting/merge-sort'
     | '/sorting/quick-sort'
     | '/sorting/selection-sort'
+    | '/pathfinding/'
     | '/sorting/'
   fileRoutesById: FileRoutesById
 }
@@ -144,6 +156,7 @@ export interface RootRouteChildren {
   SortingMergeSortRoute: typeof SortingMergeSortRoute
   SortingQuickSortRoute: typeof SortingQuickSortRoute
   SortingSelectionSortRoute: typeof SortingSelectionSortRoute
+  PathfindingIndexRoute: typeof PathfindingIndexRoute
   SortingIndexRoute: typeof SortingIndexRoute
 }
 
@@ -161,6 +174,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pathfinding/': {
+      id: '/pathfinding/'
+      path: '/pathfinding'
+      fullPath: '/pathfinding/'
+      preLoaderRoute: typeof PathfindingIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sorting/': {
@@ -224,6 +244,7 @@ const rootRouteChildren: RootRouteChildren = {
   SortingMergeSortRoute: SortingMergeSortRoute,
   SortingQuickSortRoute: SortingQuickSortRoute,
   SortingSelectionSortRoute: SortingSelectionSortRoute,
+  PathfindingIndexRoute: PathfindingIndexRoute,
   SortingIndexRoute: SortingIndexRoute,
 }
 export const routeTree = rootRouteImport

@@ -1,4 +1,4 @@
-import {useCallback, useEffect, useRef, useState} from 'react'
+import {useCallback, useEffect, useState} from 'react'
 
 /**
  * A generic "step player". Given a precomputed list of steps (of any shape),
@@ -33,38 +33,36 @@ export interface Player<TStep> {
 /** Base delay between auto-advanced steps, in ms (at speed = 1). */
 const BASE_DELAY_MS = 350
 
-export function usePlayer<TStep>(steps: TStep[]): Player<TStep> {
-  const [index, setIndex] = useState(0)
-  const [isPlaying, setIsPlaying] = useState(false)
+export function usePlayer<TStep>(steps: TStep[], delayMs = BASE_DELAY_MS): Player<TStep> {
+  const [playback, setPlayback] = useState({ steps, index: 0, playing: false })
   const [speed, setSpeed] = useState(1)
 
   const lastIndex = Math.max(0, steps.length - 1)
+  const { index, playing: isPlaying } = playback.steps === steps
+    ? playback
+    : { index: 0, playing: false }
   const isFinished = index >= lastIndex
 
-  // Whenever a new step list is loaded (e.g. a reshuffle or a different
-  // algorithm), rewind to the start and stop playing.
-  useEffect(() => {
-    setIndex(0)
-    setIsPlaying(false)
-  }, [steps])
+  // Switch traces before rendering a frame from the new input.
+  if (playback.steps !== steps) setPlayback({ steps, index: 0, playing: false })
 
   const play = useCallback(() => {
-    if (steps.length <= 1) return
-    // If we're at the end, restart from the beginning.
-    setIndex((i) => (i >= steps.length - 1 ? 0 : i))
-    setIsPlaying(true)
-  }, [steps.length])
+    if (lastIndex === 0) return
+    setPlayback((state) => ({
+      ...state, index: state.index >= lastIndex ? 0 : state.index, playing: true,
+    }))
+  }, [lastIndex])
 
-  const pause = useCallback(() => setIsPlaying(false), [])
+  const pause = useCallback(() => {
+    setPlayback((state) => state.playing ? { ...state, playing: false } : state)
+  }, [])
+
   const toggle = useCallback(() => {
-    setIsPlaying((p) => {
-      if (!p && steps.length > 1) {
-        setIndex((i) => (i >= steps.length - 1 ? 0 : i))
-        return true
-      }
-      return false
-    })
-  }, [steps.length])
+    if (lastIndex === 0) return
+    setPlayback((state) => state.playing
+      ? { ...state, playing: false }
+      : { ...state, index: state.index >= lastIndex ? 0 : state.index, playing: true })
+  }, [lastIndex])
 
   const clamp = useCallback(
     (i: number) => Math.max(0, Math.min(i, lastIndex)),
@@ -72,44 +70,35 @@ export function usePlayer<TStep>(steps: TStep[]): Player<TStep> {
   )
 
   const stepForward = useCallback(() => {
-    setIsPlaying(false)
-    setIndex((i) => clamp(i + 1))
+    setPlayback((state) => ({ ...state, index: clamp(state.index + 1), playing: false }))
   }, [clamp])
 
   const stepBack = useCallback(() => {
-    setIsPlaying(false)
-    setIndex((i) => clamp(i - 1))
+    setPlayback((state) => ({ ...state, index: clamp(state.index - 1), playing: false }))
   }, [clamp])
 
   const goTo = useCallback(
     (i: number) => {
-      setIsPlaying(false)
-      setIndex(clamp(i))
+      setPlayback((state) => ({ ...state, index: clamp(i), playing: false }))
     },
     [clamp],
   )
 
   const reset = useCallback(() => {
-    setIsPlaying(false)
-    setIndex(0)
+    setPlayback((state) => ({ ...state, index: 0, playing: false }))
   }, [])
 
   // Auto-advance timer, re-armed after each step while playing.
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   useEffect(() => {
-    if (!isPlaying) return
-    if (index >= lastIndex) {
-      setIsPlaying(false)
-      return
-    }
-    timer.current = setTimeout(() => {
-      setIndex((i) => Math.min(i + 1, lastIndex))
-    }, BASE_DELAY_MS / speed)
-
-    return () => {
-      if (timer.current) clearTimeout(timer.current)
-    }
-  }, [isPlaying, index, lastIndex, speed])
+    if (!isPlaying || index >= lastIndex) return
+    const timer = setTimeout(() => {
+      const nextIndex = index + 1
+      setPlayback((state) => state === playback
+        ? { ...state, index: nextIndex, playing: nextIndex < lastIndex }
+        : state)
+    }, delayMs / speed)
+    return () => clearTimeout(timer)
+  }, [isPlaying, index, lastIndex, speed, delayMs, playback])
 
   return {
     steps,

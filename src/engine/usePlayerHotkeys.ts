@@ -10,12 +10,15 @@ import type { Player } from './usePlayer'
  * input or nudging the size slider with the arrow keys won't hijack playback.
  * Shared by every visualizer so the behavior stays identical across algorithms.
  */
-export function usePlayerHotkeys<TStep>(player: Player<TStep>) {
+export function usePlayerHotkeys<TStep>(player: Player<TStep>, respectControls = false) {
   const { toggle, stepForward, stepBack, reset } = player
+  const ignoreEventWhen = (event: KeyboardEvent) => respectControls
+    && event.target instanceof Element
+    && Boolean(event.target.closest('button, a, summary, [role="grid"]'))
 
   // preventDefault on Space/arrows stops the page from scrolling on key press.
-  useHotkeys('space', () => toggle(), { preventDefault: true }, [toggle])
-  useHotkeys('right', () => stepForward(), { preventDefault: true }, [stepForward])
-  useHotkeys('left', () => stepBack(), { preventDefault: true }, [stepBack])
-  useHotkeys('r', () => reset(), undefined, [reset])
+  useHotkeys('space', () => toggle(), { preventDefault: true, ignoreEventWhen }, [toggle])
+  useHotkeys('right', () => stepForward(), { preventDefault: true, ignoreEventWhen }, [stepForward])
+  useHotkeys('left', () => stepBack(), { preventDefault: true, ignoreEventWhen }, [stepBack])
+  useHotkeys('r', () => reset(), { ignoreEventWhen }, [reset])
 }

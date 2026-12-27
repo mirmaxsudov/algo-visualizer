@@ -3,14 +3,15 @@ import { Link, useRouterState } from '@tanstack/react-router'
 export function Navbar() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
 
-  // "Visualizer" stays highlighted across every /sorting/* algorithm page.
+  // Highlight each visualizer across its algorithm routes.
   const links = [
     { to: '/', label: 'Home', active: pathname === '/' },
     {
       to: '/sorting/bubble-sort',
-      label: 'Visualizer',
+      label: 'Sorting',
       active: pathname.startsWith('/sorting'),
     },
+    { to: '/pathfinding', label: 'Pathfinding', active: pathname.startsWith('/pathfinding') },
     { to: '/about', label: 'About', active: pathname === '/about' },
   ]
 
@@ -21,12 +22,12 @@ export function Navbar() {
           <img src="/logo.png" alt="AlgoViz logo" className="h-7 w-7 rounded-md" />
           <span>AlgoViz</span>
         </Link>
-        <div className="flex items-center gap-1 text-sm">
+        <div className="flex flex-wrap items-center justify-end gap-1 text-xs sm:text-sm">
           {links.map((l) => (
             <Link
               key={l.to}
               to={l.to}
-              className={`rounded-lg px-3 py-1.5 ${
+              className={`rounded-lg px-1.5 py-1.5 sm:px-3 ${
                 l.active
                   ? 'bg-surface-2 text-text'
                   : 'text-text-muted hover:text-text'
