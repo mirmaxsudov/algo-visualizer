@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as PathfindingIndexRouteImport } from './routes/pathfinding/index'
+import { Route as PathfindingCityRouteImport } from './routes/pathfinding/city'
 import { Route as SortingIndexRouteImport } from './routes/sorting/index'
 import { Route as SortingBubbleSortRouteImport } from './routes/sorting/bubble-sort'
 import { Route as SortingHeapSortRouteImport } from './routes/sorting/heap-sort'
@@ -33,6 +34,11 @@ const AboutRoute = AboutRouteImport.update({
 const PathfindingIndexRoute = PathfindingIndexRouteImport.update({
   id: '/pathfinding/',
   path: '/pathfinding/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PathfindingCityRoute = PathfindingCityRouteImport.update({
+  id: '/pathfinding/city',
+  path: '/pathfinding/city',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SortingIndexRoute = SortingIndexRouteImport.update({
@@ -74,6 +80,7 @@ const SortingSelectionSortRoute = SortingSelectionSortRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/pathfinding/city': typeof PathfindingCityRoute
   '/sorting/bubble-sort': typeof SortingBubbleSortRoute
   '/sorting/heap-sort': typeof SortingHeapSortRoute
   '/sorting/insertion-sort': typeof SortingInsertionSortRoute
@@ -86,6 +93,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/pathfinding/city': typeof PathfindingCityRoute
   '/sorting/bubble-sort': typeof SortingBubbleSortRoute
   '/sorting/heap-sort': typeof SortingHeapSortRoute
   '/sorting/insertion-sort': typeof SortingInsertionSortRoute
@@ -99,6 +107,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/pathfinding/city': typeof PathfindingCityRoute
   '/sorting/bubble-sort': typeof SortingBubbleSortRoute
   '/sorting/heap-sort': typeof SortingHeapSortRoute
   '/sorting/insertion-sort': typeof SortingInsertionSortRoute
@@ -113,6 +122,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/pathfinding/city'
     | '/sorting/bubble-sort'
     | '/sorting/heap-sort'
     | '/sorting/insertion-sort'
@@ -125,6 +135,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/pathfinding/city'
     | '/sorting/bubble-sort'
     | '/sorting/heap-sort'
     | '/sorting/insertion-sort'
@@ -137,6 +148,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/pathfinding/city'
     | '/sorting/bubble-sort'
     | '/sorting/heap-sort'
     | '/sorting/insertion-sort'
@@ -150,6 +162,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  PathfindingCityRoute: typeof PathfindingCityRoute
   SortingBubbleSortRoute: typeof SortingBubbleSortRoute
   SortingHeapSortRoute: typeof SortingHeapSortRoute
   SortingInsertionSortRoute: typeof SortingInsertionSortRoute
@@ -181,6 +194,13 @@ declare module '@tanstack/react-router' {
       path: '/pathfinding'
       fullPath: '/pathfinding/'
       preLoaderRoute: typeof PathfindingIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pathfinding/city': {
+      id: '/pathfinding/city'
+      path: '/pathfinding/city'
+      fullPath: '/pathfinding/city'
+      preLoaderRoute: typeof PathfindingCityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sorting/': {
@@ -238,6 +258,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  PathfindingCityRoute: PathfindingCityRoute,
   SortingBubbleSortRoute: SortingBubbleSortRoute,
   SortingHeapSortRoute: SortingHeapSortRoute,
   SortingInsertionSortRoute: SortingInsertionSortRoute,

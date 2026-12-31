@@ -4,7 +4,9 @@ export type CityAlgorithm = 'dijkstra' | 'astar'
 
 export interface CitySignal {
   readonly enabled: boolean
-  /** Virtual second when the east–west green phase begins, modulo 60. */
+  readonly eastWestGreen: number
+  readonly northSouthGreen: number
+  /** Virtual second when the east–west green phase begins, modulo the cycle length. */
   readonly offset: number
 }
 

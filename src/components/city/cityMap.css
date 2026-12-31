@@ -1,0 +1,24 @@
+.city-map-scroll { overflow-x: auto; background: #101620; }
+.city-map { display: block; width: 100%; min-width: 600px; }
+.city-curb { stroke: #46515d; stroke-width: 36; }
+.city-asphalt { stroke: #282f3a; stroke-width: 32; }
+.city-centerline { stroke: #8c8062; stroke-width: 1; stroke-dasharray: 8 7; opacity: .65; }
+.city-lane { stroke: transparent; stroke-width: 5; stroke-linecap: round; }
+.city-lane-selected { stroke: var(--color-accent-soft); stroke-width: 2; stroke-dasharray: 2 5; }
+.city-lane-route { stroke: var(--color-sorted); stroke-width: 6; stroke-dasharray: none; }
+.city-lane-current { stroke: var(--color-compare); stroke-width: 6; stroke-dasharray: none; }
+.city-lane-closed { stroke: var(--color-swap); stroke-dasharray: 3 7; opacity: .75; }
+.city-road-hit { stroke: transparent; stroke-width: 11; cursor: pointer; }
+.city-arrow { stroke: #d9e0e5; stroke-width: 1.6; fill: none; opacity: .8; }
+.city-closure { stroke: #ff8da0; stroke-width: 2; }
+.city-node { fill: #263646; stroke: #728090; stroke-width: 1.5; }
+.city-node-frontier { fill: #29476b; stroke: var(--color-pivot); stroke-width: 3; }
+.city-node-visited { fill: #22483f; stroke: var(--color-sorted); stroke-width: 2; }
+.city-node-current { fill: #513e28; stroke: var(--color-compare); stroke-width: 3; }
+.city-start { fill: #7653c8; }.city-goal { fill: #b23b60; }
+.city-marker { font-size: 10px; font-weight: 700; text-anchor: middle; fill: #fff; }
+.city-node-name, .city-district, .city-time { text-anchor: middle; paint-order: stroke; stroke: #141720; stroke-width: 4px; stroke-linejoin: round; }
+.city-node-name { fill: #edf0f3; font-size: 14px; font-weight: 650; }
+.city-district { fill: #9fbbb0; font-size: 12px; font-weight: 500; letter-spacing: .04em; }
+.city-time { fill: #beddff; font: 11px var(--font-mono); }
+.city-lamp.green { fill: var(--color-sorted); }.city-lamp.red { fill: var(--color-swap); }.city-lamp.off { fill: #687682; }

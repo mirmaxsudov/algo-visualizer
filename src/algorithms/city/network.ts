@@ -1,6 +1,10 @@
-import type { CityNetwork, CityRoad, CitySignal, CityTrip, Intersection, Traffic } from './types.ts'
+import type { CityNetwork, CityRoad, CitySignal, CityTrip, Intersection } from './types.ts'
+import { DEFAULT_GREEN_SECONDS, normalizeSignal } from './timing.ts'
 
-const signal = (offset: number): CitySignal => Object.freeze({ enabled: true, offset })
+const signal = (offset: number): CitySignal => Object.freeze({
+  enabled: true, offset,
+  eastWestGreen: DEFAULT_GREEN_SECONDS, northSouthGreen: DEFAULT_GREEN_SECONDS,
+})
 
 const nodes = Object.freeze<Intersection[]>([
   { id: 'west', name: 'West Gate', x: 75, y: 95 },
@@ -59,7 +63,7 @@ export const cityNetwork: CityNetwork = Object.freeze({
   nodes,
   roads: Object.freeze(streets.flatMap((street) => [
     road(street, street.from, street.to),
-    ...street.oneWay ? [] : [road(street, street.to, street.from)],
+    ...(street.oneWay ? [] : [road(street, street.to, street.from)]),
   ])),
 })
 
@@ -94,9 +98,7 @@ export function updateRoad(
 
 export function updateSignal(network: CityNetwork, id: string, patch: Partial<CitySignal>): CityNetwork {
   const next = network.nodes.map((node) => node.id === id && node.signal
-    ? Object.freeze({ ...node, signal: Object.freeze({ ...node.signal, ...patch }) })
+    ? Object.freeze({ ...node, signal: Object.freeze(normalizeSignal({ ...node.signal, ...patch })) })
     : node)
   return Object.freeze({ ...network, nodes: Object.freeze(next) })
 }
-
-export const trafficFactors: Readonly<Record<Traffic, number>> = Object.freeze({ free: 1, busy: 0.65, heavy: 0.4 })

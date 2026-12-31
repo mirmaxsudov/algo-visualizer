@@ -9,7 +9,7 @@ const categories = [
   },
   {
     name: 'Pathfinding',
-    blurb: 'Build a maze and compare six searches on an interactive grid.',
+    blurb: 'Compare searches in a maze or route a car through timed city traffic.',
     to: '/pathfinding',
     ready: true,
   },
