@@ -39,8 +39,8 @@ export function Home() {
           See how algorithms <span className="text-accent">actually think</span>.
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-text-muted">
-          Step through sorting, pathfinding, and more — one comparison at a
-          time, with the code highlighted as it runs.
+          See how sorting, pathfinding, and other algorithms work. Follow each
+          step as the code lights up line by line.
         </p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <Link
