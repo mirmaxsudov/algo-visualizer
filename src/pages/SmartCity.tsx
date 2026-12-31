@@ -8,7 +8,7 @@ import { CityComparison } from '../components/city/CityComparison'
 import { CityDrivePanel } from '../components/city/CityDrivePanel'
 import { CityMap } from '../components/city/CityMap'
 import { CityAlgorithmCode, CityPlanning } from '../components/city/CityPlanning'
-import { CitySettings } from '../components/city/CitySettings'
+import { CitySettings, cityButton } from '../components/city/CitySettings'
 import { clockText, duration, meters } from '../components/city/cityFormat'
 import { PathfindingScenarios } from '../components/pathfinding/PathfindingScenarios'
 import { usePlayer } from '../engine/usePlayer'
@@ -52,6 +52,17 @@ export function SmartCity() {
     return () => cancelAnimationFrame(id)
   }, [running, speed])
 
+  function resetSimulation() {
+    setDrive(null)
+    player.reset()
+    setTrip(cityPreset('commute'))
+    setAlgorithm('dijkstra')
+    setSelectedRoad('civic-library')
+    setSelectedSignal('civic')
+    setSpeed(4)
+    player.setSpeed(1)
+  }
+
   function reviseNetwork(network: CityNetwork) {
     player.reset()
     setTrip((previous) => Object.freeze({ ...previous, network }))
@@ -62,9 +73,18 @@ export function SmartCity() {
     <>
       <PathfindingScenarios active="city" />
       <div className="mx-auto max-w-[90rem] px-3 py-5 sm:px-6 lg:px-8">
-        <header className="mb-5">
-          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Smart City Simulation</h1>
-          <p className="mt-1 text-sm text-text-muted">Plan the earliest arrival, then drive the route through traffic and timed signals.</p>
+        <header className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Smart City Simulation</h1>
+            <p className="mt-1 text-sm text-text-muted">Plan the earliest arrival, then drive the route through traffic and timed signals.</p>
+          </div>
+          <button
+            type="button"
+            className={`${cityButton} shrink-0 self-start focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:self-center`}
+            onClick={resetSimulation}
+          >
+            Reset simulation
+          </button>
         </header>
         <div className="grid items-start gap-3 lg:grid-cols-[13rem_minmax(0,1fr)] xl:grid-cols-[13.5rem_minmax(0,1fr)_minmax(16rem,21%)]">
           <aside aria-label="City settings" className="min-w-0 lg:row-span-2 xl:row-span-1">
