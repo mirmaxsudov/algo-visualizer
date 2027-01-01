@@ -3,12 +3,13 @@ import type { Player } from '../engine/usePlayer'
 interface ControlsProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   player: Player<any>
-  onShuffle: () => void
+  /** Omit for visualizers whose input is not random. */
+  onShuffle?: () => void
 }
 
 const SPEEDS = [0.5, 1, 2, 4]
 
-/** Playback control bar: step/play/scrub/speed + reshuffle. */
+/** Playback control bar: step/play/scrub/speed, plus an optional reshuffle. */
 export function Controls({ player, onShuffle }: ControlsProps) {
   const {
     index,
@@ -46,6 +47,7 @@ export function Controls({ player, onShuffle }: ControlsProps) {
             onClick={reset}
             className="rounded-lg border border-border px-3 py-2 text-sm hover:bg-surface-2"
             title="Reset"
+            aria-label="Reset"
           >
             ⏮
           </button>
@@ -55,6 +57,7 @@ export function Controls({ player, onShuffle }: ControlsProps) {
             disabled={index === 0}
             className="rounded-lg border border-border px-3 py-2 text-sm hover:bg-surface-2 disabled:opacity-40"
             title="Step back"
+            aria-label="Step back"
           >
             ◀
           </button>
@@ -72,6 +75,7 @@ export function Controls({ player, onShuffle }: ControlsProps) {
             disabled={isFinished}
             className="rounded-lg border border-border px-3 py-2 text-sm hover:bg-surface-2 disabled:opacity-40"
             title="Step forward"
+            aria-label="Step forward"
           >
             ▶
           </button>
@@ -89,6 +93,7 @@ export function Controls({ player, onShuffle }: ControlsProps) {
                 key={s}
                 type="button"
                 onClick={() => setSpeed(s)}
+                aria-pressed={speed === s}
                 className={`px-2.5 py-1 text-xs ${
                   speed === s
                     ? 'bg-accent text-white'
@@ -99,14 +104,16 @@ export function Controls({ player, onShuffle }: ControlsProps) {
               </button>
             ))}
           </div>
-          <button
-            type="button"
-            onClick={onShuffle}
-            className="ml-2 rounded-lg border border-border px-3 py-1.5 text-xs hover:bg-surface-2"
-            title="Generate a new random array"
-          >
-            🔀 Shuffle
-          </button>
+          {onShuffle && (
+            <button
+              type="button"
+              onClick={onShuffle}
+              className="ml-2 rounded-lg border border-border px-3 py-1.5 text-xs hover:bg-surface-2"
+              title="Generate a new random array"
+            >
+              🔀 Shuffle
+            </button>
+          )}
         </div>
       </div>
     </div>

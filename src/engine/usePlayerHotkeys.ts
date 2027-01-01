@@ -1,6 +1,12 @@
 import { useHotkeys } from 'react-hotkeys-hook'
 import type { Player } from './usePlayer'
 
+/** A focused panel with sideways overflow needs the arrow keys for itself. */
+function scrollsSideways(target: Element) {
+  const region = target.closest('[data-scroll-region]')
+  return region !== null && region.scrollWidth > region.clientWidth
+}
+
 /**
  * Binds the standard playback shortcuts to a `Player`:
  *   Space — play/pause · → step forward · ← step back · R reset.
@@ -14,7 +20,7 @@ export function usePlayerHotkeys<TStep>(player: Player<TStep>, respectControls =
   const { toggle, stepForward, stepBack, reset } = player
   const ignoreEventWhen = (event: KeyboardEvent) => respectControls
     && event.target instanceof Element
-    && Boolean(event.target.closest('button, a, summary, [role="grid"]'))
+    && (event.target.closest('button, a, summary, [role="grid"]') !== null || scrollsSideways(event.target))
 
   // preventDefault on Space/arrows stops the page from scrolling on key press.
   useHotkeys('space', () => toggle(), { preventDefault: true, ignoreEventWhen }, [toggle])

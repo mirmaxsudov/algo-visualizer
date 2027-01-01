@@ -8,6 +8,12 @@ const categories = [
     ready: true,
   },
   {
+    name: 'Searching',
+    blurb: 'Follow probes through arrays, trees, hash tables, and text to find a target.',
+    to: '/searching',
+    ready: true,
+  },
+  {
     name: 'Pathfinding',
     blurb: 'Compare searches in a maze or route a car through timed city traffic.',
     to: '/pathfinding',
@@ -39,8 +45,8 @@ export function Home() {
           See how algorithms <span className="text-accent">actually think</span>.
         </h1>
         <p className="mx-auto mt-5 max-w-xl text-text-muted">
-          See how sorting, pathfinding, and other algorithms work. Follow each
-          step as the code lights up line by line.
+          See how sorting, searching, pathfinding, and other algorithms work.
+          Follow each step as the code lights up line by line.
         </p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <Link

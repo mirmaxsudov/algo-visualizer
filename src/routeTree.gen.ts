@@ -13,6 +13,15 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as PathfindingIndexRouteImport } from './routes/pathfinding/index'
 import { Route as PathfindingCityRouteImport } from './routes/pathfinding/city'
+import { Route as SearchingIndexRouteImport } from './routes/searching/index'
+import { Route as SearchingBinarySearchRouteImport } from './routes/searching/binary-search'
+import { Route as SearchingBinarySearchTreeRouteImport } from './routes/searching/binary-search-tree'
+import { Route as SearchingExponentialSearchRouteImport } from './routes/searching/exponential-search'
+import { Route as SearchingHashTableRouteImport } from './routes/searching/hash-table'
+import { Route as SearchingInterpolationSearchRouteImport } from './routes/searching/interpolation-search'
+import { Route as SearchingJumpSearchRouteImport } from './routes/searching/jump-search'
+import { Route as SearchingKmpRouteImport } from './routes/searching/kmp'
+import { Route as SearchingLinearSearchRouteImport } from './routes/searching/linear-search'
 import { Route as SortingIndexRouteImport } from './routes/sorting/index'
 import { Route as SortingBubbleSortRouteImport } from './routes/sorting/bubble-sort'
 import { Route as SortingHeapSortRouteImport } from './routes/sorting/heap-sort'
@@ -39,6 +48,54 @@ const PathfindingIndexRoute = PathfindingIndexRouteImport.update({
 const PathfindingCityRoute = PathfindingCityRouteImport.update({
   id: '/pathfinding/city',
   path: '/pathfinding/city',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchingIndexRoute = SearchingIndexRouteImport.update({
+  id: '/searching/',
+  path: '/searching/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchingBinarySearchRoute = SearchingBinarySearchRouteImport.update({
+  id: '/searching/binary-search',
+  path: '/searching/binary-search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchingBinarySearchTreeRoute =
+  SearchingBinarySearchTreeRouteImport.update({
+    id: '/searching/binary-search-tree',
+    path: '/searching/binary-search-tree',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SearchingExponentialSearchRoute =
+  SearchingExponentialSearchRouteImport.update({
+    id: '/searching/exponential-search',
+    path: '/searching/exponential-search',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SearchingHashTableRoute = SearchingHashTableRouteImport.update({
+  id: '/searching/hash-table',
+  path: '/searching/hash-table',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchingInterpolationSearchRoute =
+  SearchingInterpolationSearchRouteImport.update({
+    id: '/searching/interpolation-search',
+    path: '/searching/interpolation-search',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SearchingJumpSearchRoute = SearchingJumpSearchRouteImport.update({
+  id: '/searching/jump-search',
+  path: '/searching/jump-search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchingKmpRoute = SearchingKmpRouteImport.update({
+  id: '/searching/kmp',
+  path: '/searching/kmp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchingLinearSearchRoute = SearchingLinearSearchRouteImport.update({
+  id: '/searching/linear-search',
+  path: '/searching/linear-search',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SortingIndexRoute = SortingIndexRouteImport.update({
@@ -81,6 +138,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/pathfinding/city': typeof PathfindingCityRoute
+  '/searching/binary-search': typeof SearchingBinarySearchRoute
+  '/searching/binary-search-tree': typeof SearchingBinarySearchTreeRoute
+  '/searching/exponential-search': typeof SearchingExponentialSearchRoute
+  '/searching/hash-table': typeof SearchingHashTableRoute
+  '/searching/interpolation-search': typeof SearchingInterpolationSearchRoute
+  '/searching/jump-search': typeof SearchingJumpSearchRoute
+  '/searching/kmp': typeof SearchingKmpRoute
+  '/searching/linear-search': typeof SearchingLinearSearchRoute
   '/sorting/bubble-sort': typeof SortingBubbleSortRoute
   '/sorting/heap-sort': typeof SortingHeapSortRoute
   '/sorting/insertion-sort': typeof SortingInsertionSortRoute
@@ -88,12 +153,21 @@ export interface FileRoutesByFullPath {
   '/sorting/quick-sort': typeof SortingQuickSortRoute
   '/sorting/selection-sort': typeof SortingSelectionSortRoute
   '/pathfinding/': typeof PathfindingIndexRoute
+  '/searching/': typeof SearchingIndexRoute
   '/sorting/': typeof SortingIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/pathfinding/city': typeof PathfindingCityRoute
+  '/searching/binary-search': typeof SearchingBinarySearchRoute
+  '/searching/binary-search-tree': typeof SearchingBinarySearchTreeRoute
+  '/searching/exponential-search': typeof SearchingExponentialSearchRoute
+  '/searching/hash-table': typeof SearchingHashTableRoute
+  '/searching/interpolation-search': typeof SearchingInterpolationSearchRoute
+  '/searching/jump-search': typeof SearchingJumpSearchRoute
+  '/searching/kmp': typeof SearchingKmpRoute
+  '/searching/linear-search': typeof SearchingLinearSearchRoute
   '/sorting/bubble-sort': typeof SortingBubbleSortRoute
   '/sorting/heap-sort': typeof SortingHeapSortRoute
   '/sorting/insertion-sort': typeof SortingInsertionSortRoute
@@ -101,6 +175,7 @@ export interface FileRoutesByTo {
   '/sorting/quick-sort': typeof SortingQuickSortRoute
   '/sorting/selection-sort': typeof SortingSelectionSortRoute
   '/pathfinding': typeof PathfindingIndexRoute
+  '/searching': typeof SearchingIndexRoute
   '/sorting': typeof SortingIndexRoute
 }
 export interface FileRoutesById {
@@ -108,6 +183,14 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/pathfinding/city': typeof PathfindingCityRoute
+  '/searching/binary-search': typeof SearchingBinarySearchRoute
+  '/searching/binary-search-tree': typeof SearchingBinarySearchTreeRoute
+  '/searching/exponential-search': typeof SearchingExponentialSearchRoute
+  '/searching/hash-table': typeof SearchingHashTableRoute
+  '/searching/interpolation-search': typeof SearchingInterpolationSearchRoute
+  '/searching/jump-search': typeof SearchingJumpSearchRoute
+  '/searching/kmp': typeof SearchingKmpRoute
+  '/searching/linear-search': typeof SearchingLinearSearchRoute
   '/sorting/bubble-sort': typeof SortingBubbleSortRoute
   '/sorting/heap-sort': typeof SortingHeapSortRoute
   '/sorting/insertion-sort': typeof SortingInsertionSortRoute
@@ -115,6 +198,7 @@ export interface FileRoutesById {
   '/sorting/quick-sort': typeof SortingQuickSortRoute
   '/sorting/selection-sort': typeof SortingSelectionSortRoute
   '/pathfinding/': typeof PathfindingIndexRoute
+  '/searching/': typeof SearchingIndexRoute
   '/sorting/': typeof SortingIndexRoute
 }
 export interface FileRouteTypes {
@@ -123,6 +207,14 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/pathfinding/city'
+    | '/searching/binary-search'
+    | '/searching/binary-search-tree'
+    | '/searching/exponential-search'
+    | '/searching/hash-table'
+    | '/searching/interpolation-search'
+    | '/searching/jump-search'
+    | '/searching/kmp'
+    | '/searching/linear-search'
     | '/sorting/bubble-sort'
     | '/sorting/heap-sort'
     | '/sorting/insertion-sort'
@@ -130,12 +222,21 @@ export interface FileRouteTypes {
     | '/sorting/quick-sort'
     | '/sorting/selection-sort'
     | '/pathfinding/'
+    | '/searching/'
     | '/sorting/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/pathfinding/city'
+    | '/searching/binary-search'
+    | '/searching/binary-search-tree'
+    | '/searching/exponential-search'
+    | '/searching/hash-table'
+    | '/searching/interpolation-search'
+    | '/searching/jump-search'
+    | '/searching/kmp'
+    | '/searching/linear-search'
     | '/sorting/bubble-sort'
     | '/sorting/heap-sort'
     | '/sorting/insertion-sort'
@@ -143,12 +244,21 @@ export interface FileRouteTypes {
     | '/sorting/quick-sort'
     | '/sorting/selection-sort'
     | '/pathfinding'
+    | '/searching'
     | '/sorting'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/pathfinding/city'
+    | '/searching/binary-search'
+    | '/searching/binary-search-tree'
+    | '/searching/exponential-search'
+    | '/searching/hash-table'
+    | '/searching/interpolation-search'
+    | '/searching/jump-search'
+    | '/searching/kmp'
+    | '/searching/linear-search'
     | '/sorting/bubble-sort'
     | '/sorting/heap-sort'
     | '/sorting/insertion-sort'
@@ -156,6 +266,7 @@ export interface FileRouteTypes {
     | '/sorting/quick-sort'
     | '/sorting/selection-sort'
     | '/pathfinding/'
+    | '/searching/'
     | '/sorting/'
   fileRoutesById: FileRoutesById
 }
@@ -163,6 +274,14 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   PathfindingCityRoute: typeof PathfindingCityRoute
+  SearchingBinarySearchRoute: typeof SearchingBinarySearchRoute
+  SearchingBinarySearchTreeRoute: typeof SearchingBinarySearchTreeRoute
+  SearchingExponentialSearchRoute: typeof SearchingExponentialSearchRoute
+  SearchingHashTableRoute: typeof SearchingHashTableRoute
+  SearchingInterpolationSearchRoute: typeof SearchingInterpolationSearchRoute
+  SearchingJumpSearchRoute: typeof SearchingJumpSearchRoute
+  SearchingKmpRoute: typeof SearchingKmpRoute
+  SearchingLinearSearchRoute: typeof SearchingLinearSearchRoute
   SortingBubbleSortRoute: typeof SortingBubbleSortRoute
   SortingHeapSortRoute: typeof SortingHeapSortRoute
   SortingInsertionSortRoute: typeof SortingInsertionSortRoute
@@ -170,6 +289,7 @@ export interface RootRouteChildren {
   SortingQuickSortRoute: typeof SortingQuickSortRoute
   SortingSelectionSortRoute: typeof SortingSelectionSortRoute
   PathfindingIndexRoute: typeof PathfindingIndexRoute
+  SearchingIndexRoute: typeof SearchingIndexRoute
   SortingIndexRoute: typeof SortingIndexRoute
 }
 
@@ -201,6 +321,69 @@ declare module '@tanstack/react-router' {
       path: '/pathfinding/city'
       fullPath: '/pathfinding/city'
       preLoaderRoute: typeof PathfindingCityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/searching/': {
+      id: '/searching/'
+      path: '/searching'
+      fullPath: '/searching/'
+      preLoaderRoute: typeof SearchingIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/searching/binary-search': {
+      id: '/searching/binary-search'
+      path: '/searching/binary-search'
+      fullPath: '/searching/binary-search'
+      preLoaderRoute: typeof SearchingBinarySearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/searching/binary-search-tree': {
+      id: '/searching/binary-search-tree'
+      path: '/searching/binary-search-tree'
+      fullPath: '/searching/binary-search-tree'
+      preLoaderRoute: typeof SearchingBinarySearchTreeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/searching/exponential-search': {
+      id: '/searching/exponential-search'
+      path: '/searching/exponential-search'
+      fullPath: '/searching/exponential-search'
+      preLoaderRoute: typeof SearchingExponentialSearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/searching/hash-table': {
+      id: '/searching/hash-table'
+      path: '/searching/hash-table'
+      fullPath: '/searching/hash-table'
+      preLoaderRoute: typeof SearchingHashTableRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/searching/interpolation-search': {
+      id: '/searching/interpolation-search'
+      path: '/searching/interpolation-search'
+      fullPath: '/searching/interpolation-search'
+      preLoaderRoute: typeof SearchingInterpolationSearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/searching/jump-search': {
+      id: '/searching/jump-search'
+      path: '/searching/jump-search'
+      fullPath: '/searching/jump-search'
+      preLoaderRoute: typeof SearchingJumpSearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/searching/kmp': {
+      id: '/searching/kmp'
+      path: '/searching/kmp'
+      fullPath: '/searching/kmp'
+      preLoaderRoute: typeof SearchingKmpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/searching/linear-search': {
+      id: '/searching/linear-search'
+      path: '/searching/linear-search'
+      fullPath: '/searching/linear-search'
+      preLoaderRoute: typeof SearchingLinearSearchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sorting/': {
@@ -259,6 +442,14 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   PathfindingCityRoute: PathfindingCityRoute,
+  SearchingBinarySearchRoute: SearchingBinarySearchRoute,
+  SearchingBinarySearchTreeRoute: SearchingBinarySearchTreeRoute,
+  SearchingExponentialSearchRoute: SearchingExponentialSearchRoute,
+  SearchingHashTableRoute: SearchingHashTableRoute,
+  SearchingInterpolationSearchRoute: SearchingInterpolationSearchRoute,
+  SearchingJumpSearchRoute: SearchingJumpSearchRoute,
+  SearchingKmpRoute: SearchingKmpRoute,
+  SearchingLinearSearchRoute: SearchingLinearSearchRoute,
   SortingBubbleSortRoute: SortingBubbleSortRoute,
   SortingHeapSortRoute: SortingHeapSortRoute,
   SortingInsertionSortRoute: SortingInsertionSortRoute,
@@ -266,6 +457,7 @@ const rootRouteChildren: RootRouteChildren = {
   SortingQuickSortRoute: SortingQuickSortRoute,
   SortingSelectionSortRoute: SortingSelectionSortRoute,
   PathfindingIndexRoute: PathfindingIndexRoute,
+  SearchingIndexRoute: SearchingIndexRoute,
   SortingIndexRoute: SortingIndexRoute,
 }
 export const routeTree = rootRouteImport

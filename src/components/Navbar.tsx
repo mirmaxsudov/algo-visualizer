@@ -11,6 +11,7 @@ export function Navbar() {
       label: 'Sorting',
       active: pathname.startsWith('/sorting'),
     },
+    { to: '/searching', label: 'Searching', active: pathname.startsWith('/searching') },
     { to: '/pathfinding', label: 'Pathfinding', active: pathname.startsWith('/pathfinding') },
     { to: '/about', label: 'About', active: pathname === '/about' },
   ]
