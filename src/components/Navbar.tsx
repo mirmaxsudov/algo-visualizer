@@ -13,13 +13,14 @@ export function Navbar() {
     },
     { to: '/searching', label: 'Searching', active: pathname.startsWith('/searching') },
     { to: '/pathfinding', label: 'Pathfinding', active: pathname.startsWith('/pathfinding') },
+    { to: '/graph', label: 'Graphs', active: pathname.startsWith('/graph') },
     { to: '/about', label: 'About', active: pathname === '/about' },
   ]
 
   return (
     <header className="sticky top-0 z-10 border-b border-border bg-bg/80 backdrop-blur">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 sm:py-4 lg:px-8">
-        <Link to="/" className="flex items-center gap-2 font-semibold">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-4 lg:px-8">
+        <Link to="/" className="flex shrink-0 items-center gap-2 font-semibold">
           <img src="/logo.png" alt="AlgoViz logo" className="h-7 w-7 rounded-md" />
           <span>AlgoViz</span>
         </Link>

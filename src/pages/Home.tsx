@@ -20,10 +20,10 @@ const categories = [
     ready: true,
   },
   {
-    name: 'Trees & Graphs',
-    blurb: 'Traversals, BST operations, and spanning trees.',
-    to: '#',
-    ready: false,
+    name: 'Graph Algorithms',
+    blurb: 'Build minimum spanning trees with Kruskal and Prim, one edge at a time.',
+    to: '/graph',
+    ready: true,
   },
   {
     name: 'Dynamic Programming',

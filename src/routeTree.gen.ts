@@ -11,6 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as GraphRouteRouteImport } from './routes/graph/route'
+import { Route as GraphIndexRouteImport } from './routes/graph/index'
+import { Route as GraphKruskalRouteImport } from './routes/graph/kruskal'
+import { Route as GraphPrimRouteImport } from './routes/graph/prim'
 import { Route as PathfindingIndexRouteImport } from './routes/pathfinding/index'
 import { Route as PathfindingCityRouteImport } from './routes/pathfinding/city'
 import { Route as SearchingIndexRouteImport } from './routes/searching/index'
@@ -39,6 +43,26 @@ const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
   getParentRoute: () => rootRouteImport,
+} as any)
+const GraphRouteRoute = GraphRouteRouteImport.update({
+  id: '/graph',
+  path: '/graph',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GraphIndexRoute = GraphIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => GraphRouteRoute,
+} as any)
+const GraphKruskalRoute = GraphKruskalRouteImport.update({
+  id: '/kruskal',
+  path: '/kruskal',
+  getParentRoute: () => GraphRouteRoute,
+} as any)
+const GraphPrimRoute = GraphPrimRouteImport.update({
+  id: '/prim',
+  path: '/prim',
+  getParentRoute: () => GraphRouteRoute,
 } as any)
 const PathfindingIndexRoute = PathfindingIndexRouteImport.update({
   id: '/pathfinding/',
@@ -136,7 +160,10 @@ const SortingSelectionSortRoute = SortingSelectionSortRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/graph': typeof GraphRouteRouteWithChildren
   '/about': typeof AboutRoute
+  '/graph/kruskal': typeof GraphKruskalRoute
+  '/graph/prim': typeof GraphPrimRoute
   '/pathfinding/city': typeof PathfindingCityRoute
   '/searching/binary-search': typeof SearchingBinarySearchRoute
   '/searching/binary-search-tree': typeof SearchingBinarySearchTreeRoute
@@ -152,6 +179,7 @@ export interface FileRoutesByFullPath {
   '/sorting/merge-sort': typeof SortingMergeSortRoute
   '/sorting/quick-sort': typeof SortingQuickSortRoute
   '/sorting/selection-sort': typeof SortingSelectionSortRoute
+  '/graph/': typeof GraphIndexRoute
   '/pathfinding/': typeof PathfindingIndexRoute
   '/searching/': typeof SearchingIndexRoute
   '/sorting/': typeof SortingIndexRoute
@@ -159,6 +187,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/graph/kruskal': typeof GraphKruskalRoute
+  '/graph/prim': typeof GraphPrimRoute
   '/pathfinding/city': typeof PathfindingCityRoute
   '/searching/binary-search': typeof SearchingBinarySearchRoute
   '/searching/binary-search-tree': typeof SearchingBinarySearchTreeRoute
@@ -174,6 +204,7 @@ export interface FileRoutesByTo {
   '/sorting/merge-sort': typeof SortingMergeSortRoute
   '/sorting/quick-sort': typeof SortingQuickSortRoute
   '/sorting/selection-sort': typeof SortingSelectionSortRoute
+  '/graph': typeof GraphIndexRoute
   '/pathfinding': typeof PathfindingIndexRoute
   '/searching': typeof SearchingIndexRoute
   '/sorting': typeof SortingIndexRoute
@@ -181,7 +212,10 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/graph': typeof GraphRouteRouteWithChildren
   '/about': typeof AboutRoute
+  '/graph/kruskal': typeof GraphKruskalRoute
+  '/graph/prim': typeof GraphPrimRoute
   '/pathfinding/city': typeof PathfindingCityRoute
   '/searching/binary-search': typeof SearchingBinarySearchRoute
   '/searching/binary-search-tree': typeof SearchingBinarySearchTreeRoute
@@ -197,6 +231,7 @@ export interface FileRoutesById {
   '/sorting/merge-sort': typeof SortingMergeSortRoute
   '/sorting/quick-sort': typeof SortingQuickSortRoute
   '/sorting/selection-sort': typeof SortingSelectionSortRoute
+  '/graph/': typeof GraphIndexRoute
   '/pathfinding/': typeof PathfindingIndexRoute
   '/searching/': typeof SearchingIndexRoute
   '/sorting/': typeof SortingIndexRoute
@@ -205,7 +240,10 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/graph'
     | '/about'
+    | '/graph/kruskal'
+    | '/graph/prim'
     | '/pathfinding/city'
     | '/searching/binary-search'
     | '/searching/binary-search-tree'
@@ -221,6 +259,7 @@ export interface FileRouteTypes {
     | '/sorting/merge-sort'
     | '/sorting/quick-sort'
     | '/sorting/selection-sort'
+    | '/graph/'
     | '/pathfinding/'
     | '/searching/'
     | '/sorting/'
@@ -228,6 +267,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/graph/kruskal'
+    | '/graph/prim'
     | '/pathfinding/city'
     | '/searching/binary-search'
     | '/searching/binary-search-tree'
@@ -243,13 +284,17 @@ export interface FileRouteTypes {
     | '/sorting/merge-sort'
     | '/sorting/quick-sort'
     | '/sorting/selection-sort'
+    | '/graph'
     | '/pathfinding'
     | '/searching'
     | '/sorting'
   id:
     | '__root__'
     | '/'
+    | '/graph'
     | '/about'
+    | '/graph/kruskal'
+    | '/graph/prim'
     | '/pathfinding/city'
     | '/searching/binary-search'
     | '/searching/binary-search-tree'
@@ -265,6 +310,7 @@ export interface FileRouteTypes {
     | '/sorting/merge-sort'
     | '/sorting/quick-sort'
     | '/sorting/selection-sort'
+    | '/graph/'
     | '/pathfinding/'
     | '/searching/'
     | '/sorting/'
@@ -272,6 +318,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  GraphRouteRoute: typeof GraphRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   PathfindingCityRoute: typeof PathfindingCityRoute
   SearchingBinarySearchRoute: typeof SearchingBinarySearchRoute
@@ -308,6 +355,34 @@ declare module '@tanstack/react-router' {
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/graph': {
+      id: '/graph'
+      path: '/graph'
+      fullPath: '/graph'
+      preLoaderRoute: typeof GraphRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/graph/': {
+      id: '/graph/'
+      path: '/'
+      fullPath: '/graph/'
+      preLoaderRoute: typeof GraphIndexRouteImport
+      parentRoute: typeof GraphRouteRoute
+    }
+    '/graph/kruskal': {
+      id: '/graph/kruskal'
+      path: '/kruskal'
+      fullPath: '/graph/kruskal'
+      preLoaderRoute: typeof GraphKruskalRouteImport
+      parentRoute: typeof GraphRouteRoute
+    }
+    '/graph/prim': {
+      id: '/graph/prim'
+      path: '/prim'
+      fullPath: '/graph/prim'
+      preLoaderRoute: typeof GraphPrimRouteImport
+      parentRoute: typeof GraphRouteRoute
     }
     '/pathfinding/': {
       id: '/pathfinding/'
@@ -438,8 +513,25 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface GraphRouteRouteChildren {
+  GraphKruskalRoute: typeof GraphKruskalRoute
+  GraphPrimRoute: typeof GraphPrimRoute
+  GraphIndexRoute: typeof GraphIndexRoute
+}
+
+const GraphRouteRouteChildren: GraphRouteRouteChildren = {
+  GraphKruskalRoute: GraphKruskalRoute,
+  GraphPrimRoute: GraphPrimRoute,
+  GraphIndexRoute: GraphIndexRoute,
+}
+
+const GraphRouteRouteWithChildren = GraphRouteRoute._addFileChildren(
+  GraphRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  GraphRouteRoute: GraphRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   PathfindingCityRoute: PathfindingCityRoute,
   SearchingBinarySearchRoute: SearchingBinarySearchRoute,

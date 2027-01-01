@@ -1,0 +1,100 @@
+.graph-canvas {
+  display: block;
+  width: 100%;
+  min-width: 380px;
+  max-width: 560px;
+  margin-inline: auto;
+}
+
+[data-kind='idle'] { --stroke: #5b6579; --chip: var(--color-surface); --label: var(--color-text-muted); }
+[data-kind='candidate'] { --stroke: #60a5fa; --chip: #1d324b; --label: #dbeafe; }
+[data-kind='active'] { --stroke: var(--color-compare); --chip: #4a3812; --label: #fff3cf; }
+[data-kind='accepted'], [data-kind='path'] { --stroke: var(--color-sorted); --chip: #123f31; --label: #d5fbea; }
+[data-kind='rejected'] { --stroke: #fb7185; --chip: #4b1828; --label: #ffe4e9; }
+
+/* Width and dashes repeat what the color says. */
+.graph-line { stroke: var(--stroke); stroke-width: 2; transition: stroke 250ms, stroke-width 250ms; }
+.graph-edge:is([data-kind='accepted'], [data-kind='path']) .graph-line { stroke-width: 5; }
+.graph-edge[data-kind='active'] .graph-line { stroke-width: 6; }
+.graph-edge[data-kind='candidate'] .graph-line { stroke-width: 3; stroke-dasharray: 9 5; }
+.graph-edge[data-kind='rejected'] .graph-line { stroke-width: 2; stroke-dasharray: 2 5; }
+.graph-halo { stroke: transparent; stroke-width: 15; transition: stroke 250ms; }
+.graph-edge[data-kind='path'] .graph-halo { stroke: #c4b5fd80; }
+.graph-edge[data-current='true'] .graph-halo { stroke: #fbbf2433; }
+
+.graph-edge rect { fill: var(--chip); stroke: var(--stroke); transition: fill 250ms, stroke 250ms; }
+.graph-edge[data-current='true'] rect { stroke: var(--color-compare); stroke-width: 2.5; }
+.graph-edge text, .graph-name, .graph-tag {
+  font: 600 14px var(--font-mono);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.graph-edge text { fill: var(--label); }
+
+.graph-dot {
+  fill: var(--color-surface-2);
+  stroke: #7b8598;
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+  transition: fill 250ms, stroke 250ms;
+}
+.graph-vertex[data-reached='true'] .graph-dot {
+  fill: color-mix(in srgb, var(--hue) 28%, var(--color-surface));
+  stroke: var(--hue);
+  stroke-width: 3;
+  stroke-dasharray: none;
+}
+.graph-ring { fill: none; stroke: transparent; stroke-width: 2.5; transition: stroke 250ms; }
+.graph-vertex[data-active='true'] .graph-ring { stroke: var(--color-compare); }
+.graph-name { fill: var(--color-text); font-size: 16px; }
+.graph-tag {
+  fill: var(--color-text);
+  font-size: 12px;
+  paint-order: stroke;
+  stroke: var(--color-surface);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.graph-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding-inline: 6px;
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--stroke);
+  border-radius: 6px;
+  font: 13px / 1 var(--font-mono);
+  transition: background-color 250ms, border-color 250ms;
+}
+.graph-row[data-kind='candidate'] { border-left-style: dashed; }
+.graph-row[data-kind='rejected'] { border-left-style: dotted; }
+.graph-row[aria-current='step'] { border-color: var(--color-compare); background: #4a381280; }
+.graph-status { margin-left: auto; color: var(--label); font: 12px / 1 var(--font-sans, system-ui, sans-serif); white-space: nowrap; }
+
+.graph-result {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  transition: border-color 250ms;
+}
+.graph-result[data-done='true'] { border-color: var(--color-sorted); }
+.graph-result[data-done='true'] h2 { color: var(--color-sorted); }
+.graph-chips { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: start; line-height: 24px; }
+.graph-chips dt { color: var(--color-text-muted); }
+.graph-chip {
+  padding-inline: 7px;
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+  background: var(--color-surface-2);
+  font: 12px / 22px var(--font-mono);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .graph-line, .graph-halo, .graph-edge rect, .graph-dot, .graph-ring, .graph-row, .graph-result {
+    transition: none;
+  }
+}
