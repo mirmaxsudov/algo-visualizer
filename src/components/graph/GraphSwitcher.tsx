@@ -1,11 +1,11 @@
 import { Link } from '@tanstack/react-router'
-import { graphAlgorithms } from '../../algorithms/graph'
+import { graphGroups } from '../../algorithms/graph'
 
 /** Row of links between the graph visualizers; highlights the active slug. */
 export function GraphSwitcher({ activeSlug }: { activeSlug: string }) {
   return (
     <nav aria-label="Graph algorithms" className="mb-6 flex flex-wrap gap-2">
-      {graphAlgorithms.map(({ meta: { slug, name } }) => (
+      {graphGroups.flatMap(({ metas }) => metas).map(({ slug, name }) => (
         <Link
           key={slug}
           // Every slug in the registry has a matching route file.

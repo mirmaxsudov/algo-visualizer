@@ -15,6 +15,7 @@ import { Route as GraphRouteRouteImport } from './routes/graph/route'
 import { Route as GraphIndexRouteImport } from './routes/graph/index'
 import { Route as GraphKruskalRouteImport } from './routes/graph/kruskal'
 import { Route as GraphPrimRouteImport } from './routes/graph/prim'
+import { Route as GraphTopologicalSortRouteImport } from './routes/graph/topological-sort'
 import { Route as PathfindingIndexRouteImport } from './routes/pathfinding/index'
 import { Route as PathfindingCityRouteImport } from './routes/pathfinding/city'
 import { Route as SearchingIndexRouteImport } from './routes/searching/index'
@@ -62,6 +63,11 @@ const GraphKruskalRoute = GraphKruskalRouteImport.update({
 const GraphPrimRoute = GraphPrimRouteImport.update({
   id: '/prim',
   path: '/prim',
+  getParentRoute: () => GraphRouteRoute,
+} as any)
+const GraphTopologicalSortRoute = GraphTopologicalSortRouteImport.update({
+  id: '/topological-sort',
+  path: '/topological-sort',
   getParentRoute: () => GraphRouteRoute,
 } as any)
 const PathfindingIndexRoute = PathfindingIndexRouteImport.update({
@@ -164,6 +170,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/graph/kruskal': typeof GraphKruskalRoute
   '/graph/prim': typeof GraphPrimRoute
+  '/graph/topological-sort': typeof GraphTopologicalSortRoute
   '/pathfinding/city': typeof PathfindingCityRoute
   '/searching/binary-search': typeof SearchingBinarySearchRoute
   '/searching/binary-search-tree': typeof SearchingBinarySearchTreeRoute
@@ -189,6 +196,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/graph/kruskal': typeof GraphKruskalRoute
   '/graph/prim': typeof GraphPrimRoute
+  '/graph/topological-sort': typeof GraphTopologicalSortRoute
   '/pathfinding/city': typeof PathfindingCityRoute
   '/searching/binary-search': typeof SearchingBinarySearchRoute
   '/searching/binary-search-tree': typeof SearchingBinarySearchTreeRoute
@@ -216,6 +224,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/graph/kruskal': typeof GraphKruskalRoute
   '/graph/prim': typeof GraphPrimRoute
+  '/graph/topological-sort': typeof GraphTopologicalSortRoute
   '/pathfinding/city': typeof PathfindingCityRoute
   '/searching/binary-search': typeof SearchingBinarySearchRoute
   '/searching/binary-search-tree': typeof SearchingBinarySearchTreeRoute
@@ -244,6 +253,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/graph/kruskal'
     | '/graph/prim'
+    | '/graph/topological-sort'
     | '/pathfinding/city'
     | '/searching/binary-search'
     | '/searching/binary-search-tree'
@@ -269,6 +279,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/graph/kruskal'
     | '/graph/prim'
+    | '/graph/topological-sort'
     | '/pathfinding/city'
     | '/searching/binary-search'
     | '/searching/binary-search-tree'
@@ -295,6 +306,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/graph/kruskal'
     | '/graph/prim'
+    | '/graph/topological-sort'
     | '/pathfinding/city'
     | '/searching/binary-search'
     | '/searching/binary-search-tree'
@@ -382,6 +394,13 @@ declare module '@tanstack/react-router' {
       path: '/prim'
       fullPath: '/graph/prim'
       preLoaderRoute: typeof GraphPrimRouteImport
+      parentRoute: typeof GraphRouteRoute
+    }
+    '/graph/topological-sort': {
+      id: '/graph/topological-sort'
+      path: '/topological-sort'
+      fullPath: '/graph/topological-sort'
+      preLoaderRoute: typeof GraphTopologicalSortRouteImport
       parentRoute: typeof GraphRouteRoute
     }
     '/pathfinding/': {
@@ -516,12 +535,14 @@ declare module '@tanstack/react-router' {
 interface GraphRouteRouteChildren {
   GraphKruskalRoute: typeof GraphKruskalRoute
   GraphPrimRoute: typeof GraphPrimRoute
+  GraphTopologicalSortRoute: typeof GraphTopologicalSortRoute
   GraphIndexRoute: typeof GraphIndexRoute
 }
 
 const GraphRouteRouteChildren: GraphRouteRouteChildren = {
   GraphKruskalRoute: GraphKruskalRoute,
   GraphPrimRoute: GraphPrimRoute,
+  GraphTopologicalSortRoute: GraphTopologicalSortRoute,
   GraphIndexRoute: GraphIndexRoute,
 }
 

@@ -5,13 +5,13 @@ import type { GraphAlgorithm } from '../../algorithms/graph/types'
 import { usePlayer } from '../../engine/usePlayer'
 import { usePlayerHotkeys } from '../../engine/usePlayerHotkeys'
 import { CodePanel } from '../CodePanel'
-import { Controls } from '../Controls'
 import '../searching/searching.css'
 import { EdgeList } from './EdgeList'
 import { GraphCanvas } from './GraphCanvas'
+import { GraphHeader } from './GraphHeader'
 import { GraphInputs } from './GraphInputs'
 import { useGraphSession } from './graphSession'
-import { GraphSwitcher } from './GraphSwitcher'
+import { PlaybackBar } from './PlaybackBar'
 import './graph.css'
 
 /** Matches the Searching pages: explanations need time to read. */
@@ -51,22 +51,7 @@ export function GraphWorkspace({ algorithm }: { algorithm: GraphAlgorithm }) {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-      <GraphSwitcher activeSlug={meta.slug} />
-
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-xl font-semibold sm:text-2xl">{meta.name}</h1>
-          <p className="mt-1 max-w-2xl text-sm text-text-muted">{meta.description}</p>
-        </div>
-        <div className="flex flex-wrap gap-2 text-xs">
-          <span className="rounded-md border border-border bg-surface px-2.5 py-1">
-            Time <span className="font-mono text-accent-soft">{meta.timeComplexity}</span>
-          </span>
-          <span className="rounded-md border border-border bg-surface px-2.5 py-1">
-            Space <span className="font-mono text-accent-soft">{meta.spaceComplexity}</span>
-          </span>
-        </div>
-      </div>
+      <GraphHeader meta={meta} />
 
       <GraphInputs
         session={session}
@@ -99,14 +84,7 @@ export function GraphWorkspace({ algorithm }: { algorithm: GraphAlgorithm }) {
               </ul>
             </div>
             {/* On narrow screens the controls stay next to the graph, above the list. */}
-            <div className="min-w-0 md:order-last md:col-span-2">
-              <Controls player={player} />
-              <p className="mt-3 text-center text-xs text-text-muted">
-                Shortcuts: <kbd className="font-mono">Space</kbd> play/pause ·{' '}
-                <kbd className="font-mono">←</kbd> / <kbd className="font-mono">→</kbd> step ·{' '}
-                <kbd className="font-mono">R</kbd> reset
-              </p>
-            </div>
+            <PlaybackBar player={player} />
             <EdgeList graph={graph} frame={frame} labels={labels} />
           </div>
 

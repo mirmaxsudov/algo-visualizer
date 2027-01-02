@@ -21,7 +21,7 @@ const categories = [
   },
   {
     name: 'Graph Algorithms',
-    blurb: 'Build minimum spanning trees with Kruskal and Prim, one edge at a time.',
+    blurb: 'Build minimum spanning trees, or order tasks by their prerequisites.',
     to: '/graph',
     ready: true,
   },

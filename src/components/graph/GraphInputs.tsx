@@ -4,6 +4,7 @@ import { MAX_WEIGHT, parseWeight } from '../../algorithms/graph/input'
 import { graphPresets } from '../../algorithms/graph/presets'
 import type { Graph } from '../../algorithms/graph/types'
 import type { GraphSession } from './graphSession'
+import { PresetPicker } from './PresetPicker'
 
 interface GraphInputsProps {
   session: GraphSession
@@ -35,21 +36,7 @@ export function GraphInputs({ session, graph, usesStart, onChange, onInvalid }: 
 
   return (
     <section aria-label="Graph input" className="mb-4 rounded-xl border border-border bg-surface p-4">
-      <div role="group" aria-label="Presets" className="flex flex-wrap items-center gap-2">
-        <span className="mr-1 text-sm text-text-muted">Presets</span>
-        {graphPresets.map(({ id, label, start }) => (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={id === preset.id}
-            onClick={() => choosePreset(id, start)}
-            className={`rounded-lg border px-3 py-1.5 text-xs ${id === preset.id
-              ? 'border-accent bg-accent/15 text-text'
-              : 'border-border text-text-muted hover:bg-surface-2 hover:text-text'}`}
-          >{label}</button>
-        ))}
-      </div>
-      <p className="mt-2 text-xs text-text-muted">{preset.description}</p>
+      <PresetPicker presets={graphPresets} active={preset} onChoose={({ id, start }) => choosePreset(id, start)} />
 
       <div className="mt-4 flex flex-wrap gap-x-8 gap-y-4">
         <fieldset className="min-w-0">

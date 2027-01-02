@@ -10,6 +10,7 @@
 [data-kind='candidate'] { --stroke: #60a5fa; --chip: #1d324b; --label: #dbeafe; }
 [data-kind='active'] { --stroke: var(--color-compare); --chip: #4a3812; --label: #fff3cf; }
 [data-kind='accepted'], [data-kind='path'] { --stroke: var(--color-sorted); --chip: #123f31; --label: #d5fbea; }
+[data-kind='processed'] { --stroke: #64748b; }
 [data-kind='rejected'] { --stroke: #fb7185; --chip: #4b1828; --label: #ffe4e9; }
 
 /* Width and dashes repeat what the color says. */
@@ -21,6 +22,13 @@
 .graph-halo { stroke: transparent; stroke-width: 15; transition: stroke 250ms; }
 .graph-edge[data-kind='path'] .graph-halo { stroke: #c4b5fd80; }
 .graph-edge[data-current='true'] .graph-halo { stroke: #fbbf2433; }
+
+/* Arrows are bright until processed, then thin and dotted but still visible. */
+.graph-edge[data-directed] path { fill: none; }
+.graph-edge[data-directed][data-kind='idle'] { --stroke: #a3aec0; }
+.graph-edge[data-directed][data-kind='active'] .graph-line { stroke-width: 4; }
+.graph-edge[data-kind='processed'] .graph-line { stroke-dasharray: 2 5; }
+.graph-arrow { fill: var(--stroke); transition: fill 250ms; }
 
 .graph-edge rect { fill: var(--chip); stroke: var(--stroke); transition: fill 250ms, stroke 250ms; }
 .graph-edge[data-current='true'] rect { stroke: var(--color-compare); stroke-width: 2.5; }
@@ -56,6 +64,61 @@
   stroke-linejoin: round;
 }
 
+.graph-badge rect { fill: var(--color-bg); stroke: #7b8598; transition: fill 250ms, stroke 250ms; }
+.graph-badge text {
+  fill: var(--color-text);
+  font: 600 11px var(--font-mono);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.graph-badge[data-changed='true'] rect { fill: #4a3812; stroke: var(--color-compare); stroke-width: 2; }
+
+/* Lanes stack with their titles beside them, or above them in a narrow column. */
+.topo-lanes { --left: 82px; --top: 5px; --row: 48px; position: relative; width: 292px; margin-inline: auto; }
+.topo-lane { position: relative; height: var(--row); }
+.topo-lane h2 { position: absolute; top: 6px; font-size: 13px; font-weight: 600; line-height: 16px; }
+.topo-lane h2 span { display: block; color: var(--color-text-muted); font-size: 11px; font-weight: 400; }
+.topo-lane p {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: calc(var(--left) - 5px);
+  height: 42px;
+  border: 1px solid var(--lane-line);
+  border-radius: 8px;
+}
+.topo-lane { --lane-line: #465064; }
+.topo-lane[data-lane='waiting'] p, .topo-lane[data-lane='blocked'] p { border-style: dashed; }
+.topo-lane[data-lane='queued'] { --lane-line: var(--color-pivot); }
+.topo-lane[data-lane='ordered'] { --lane-line: var(--color-sorted); }
+.topo-lane[data-lane='blocked'] { --lane-line: #fb7185; }
+.topo-empty { padding-left: 10px; color: var(--color-text-muted); font-size: 12px; line-height: 40px; }
+.topo-token {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 2px dashed #7b8598;
+  border-radius: 50%;
+  background: var(--color-surface-2);
+  font: 600 14px / 1 var(--font-mono);
+  transform: translate(calc(var(--left) + var(--slot) * 34px), calc(var(--top) + var(--lane) * var(--row)));
+  transition: transform 450ms ease, background-color 250ms, border-color 250ms;
+}
+.topo-token[data-lane='queued'] { border: 2px solid var(--color-pivot); background: #1d324b; }
+.topo-token[data-lane='ordered'] { border: 2px solid var(--color-sorted); background: #123f31; }
+.topo-token[data-lane='blocked'] { border-color: #fb7185; background: #4b1828; }
+.topo-token[data-moved='true'] { z-index: 1; outline: 2px solid var(--color-compare); outline-offset: 1px; }
+@media (width >= 48rem) {
+  .topo-lanes { --left: 6px; --top: 29px; --row: 82px; width: 216px; }
+  .topo-lane h2 { top: 2px; }
+  .topo-lane h2 span { display: inline; margin-left: 4px; }
+  .topo-lane p { top: 24px; left: 0; }
+}
+
 .graph-row {
   display: flex;
   align-items: center;
@@ -82,6 +145,8 @@
 }
 .graph-result[data-done='true'] { border-color: var(--color-sorted); }
 .graph-result[data-done='true'] h2 { color: var(--color-sorted); }
+.graph-result[data-blocked='true'] { border-color: #fb7185; }
+.graph-result[data-blocked='true'] h2 { color: #fda4af; }
 .graph-chips { display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: start; line-height: 24px; }
 .graph-chips dt { color: var(--color-text-muted); }
 .graph-chip {
@@ -94,7 +159,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .graph-line, .graph-halo, .graph-edge rect, .graph-dot, .graph-ring, .graph-row, .graph-result {
+  .graph-line, .graph-halo, .graph-arrow, .graph-edge rect, .graph-badge rect, .topo-token, .graph-dot, .graph-ring, .graph-row, .graph-result {
     transition: none;
   }
 }
